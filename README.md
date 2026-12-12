@@ -106,6 +106,8 @@ run-06a/06b 는 **같은 공고(p-006)·같은 원장**으로 프로필 두 값�
 - **승인 없이는 외부 변화 없음**: run-05 에서 캘린더 `before == after`.
 - **추적**: `trace.jsonl` 한 줄에 `ts·run_id·stage·event_id` + 단계별 필드. 입력 → 게이트 근거 → 도구 호출 → 제안 → 승인 → 실행/보류가 한 파일에 이어집니다.
 - **LangSmith**: `LANGSMITH_API_KEY` 를 넣으면 같은 실행이 LangSmith 프로젝트로 전송됩니다(`trace.enable_langsmith`). 키 없이도 `trace.jsonl` 로 전부 검증 가능합니다.
+  - 프로젝트 `deadline-keeper` (US 리전) · run-01 trace 확보 (2026-12-12 14:48 KST, 9.31초 · 16.7K 토큰 · $0.006069)
+  - 증빙 스크린샷: `docs/evidence/langsmith-trace-run01.png` · 설정·키 관리: `docs/langsmith.md`
 
 ## 8. 알려진 한계
 
