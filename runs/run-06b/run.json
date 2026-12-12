@@ -1,0 +1,30 @@
+{
+  "run_id": "run-06b",
+  "situation": "개인화 후 — 관심 분야를 '게임 서버·백엔드 성능'으로, 주 20시간으로 변경",
+  "expect": "같은 공고·같은 입력인데 초안과 캘린더 제안을 만들어 냄",
+  "model": "default",
+  "started_at": "2026-12-12T14:44:42.777294+09:00",
+  "events": [
+    {
+      "posting_id": "p-006",
+      "title": "게임 서버 트래픽 최적화 공모전 — 구현 부문",
+      "gate": {
+        "verdict": "PASS",
+        "code": "pass",
+        "reason": "중복·마감·자격 하드 조건 통과 — Deep Agents 판단으로 넘김"
+      },
+      "decision": "ACT",
+      "outcome": "acted",
+      "outcome_reason": "",
+      "approved": true,
+      "calendar_events_added": 2,
+      "tool_calls": [
+        "read_posting",
+        "read_profile",
+        "read_ledger",
+        "read_calendar",
+        "propose_action"
+      ]
+    }
+  ]
+}

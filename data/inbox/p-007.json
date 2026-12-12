@@ -1,0 +1,28 @@
+{
+  "posting_id": "p-007",
+  "source": "mail",
+  "channel": "contest@design-week.example",
+  "received_at": "2026-12-11T19:40:00+09:00",
+  "title": "2026 디자인위크 아이디어 공모 — 마감 임박",
+  "host": "디자인위크사무국(가상)",
+  "url": "https://example.org/design-week-2026",
+  "apply_by": "2026-12-11T18:00:00+09:00",
+  "announce_at": "2026-12-20",
+  "requirements": {
+    "min_years_experience": 0,
+    "employment": [
+      "재직자",
+      "프리랜서",
+      "학생"
+    ],
+    "region": "전국(온라인)",
+    "fields": [
+      "디자인",
+      "서비스 기획"
+    ],
+    "commitment": "제안서 4장",
+    "onsite": "없음"
+  },
+  "body": "2026 디자인위크 아이디어 공모\n\n- 주제: 일상의 대기 시간을 줄이는 서비스\n- 제출: 제안서 4장 (PDF)\n- 마감: 2026년 12월 11일 18:00 (마감되었습니다)\n- 발표: 2026년 12월 20일\n\n※ 마감 이후 접수는 받지 않습니다.",
+  "effort_hours_per_week": 2
+}

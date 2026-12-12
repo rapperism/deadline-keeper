@@ -1,0 +1,27 @@
+# 마감지기 프로필 — 개인화 스위치 3개
+# ⚠️ 전부 가상 인물·가상 값입니다. 실제 개인정보를 넣지 마세요.
+name: "김하늘"
+handle: "@haneul_dev"
+headline: "백엔드 개발자 · 사내 AI 도구를 만드는 테크리드 (가상 인물)"
+
+# 개인화 스위치 1 — 관심 분야
+interests:
+  - "AI 에이전트"
+  - "공공데이터"
+  - "클라우드"
+
+# 개인화 스위치 2 — 자격 (경력·재직 형태·지역)
+eligibility:
+  years_experience: 6
+  employment: "재직자"
+  region: "경기 남부"
+  work_authorization: "KR"
+  can_travel: false
+
+# 개인화 스위치 3 — 주당 투입 가능 시간
+availability_hours_per_week: 12
+
+preferences:
+  prefer_remote: true
+  max_draft_chars: 1200
+  tone: "간결하고 근거를 먼저 밝히는 말투"

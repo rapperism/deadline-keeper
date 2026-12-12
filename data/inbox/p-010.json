@@ -1,0 +1,26 @@
+{
+  "posting_id": "p-010",
+  "source": "mail",
+  "channel": "hr@enterprise-arch.example",
+  "received_at": "2026-12-12T09:55:00+09:00",
+  "title": "엔터프라이즈 아키텍처 자문위원 공개 모집",
+  "host": "엔터프라이즈아키텍처협의회(가상)",
+  "url": "https://example.org/enterprise-arch-advisor",
+  "apply_by": "2026-12-18T18:00:00+09:00",
+  "announce_at": "2027-01-08",
+  "requirements": {
+    "min_years_experience": 12,
+    "employment": [
+      "재직자"
+    ],
+    "region": "전국",
+    "fields": [
+      "아키텍처",
+      "컨설팅"
+    ],
+    "commitment": "월 1회 자문 회의",
+    "onsite": "서울, 분기 1회"
+  },
+  "body": "엔터프라이즈 아키텍처 자문위원을 공개 모집합니다.\n\n■ 자격 요건\n- 소프트웨어 아키텍처 경력 12년 이상\n- 대규모(동시접속 10만 이상) 시스템 설계·운영 경험\n- 현직 재직자\n\n■ 활동\n- 월 1회 자문 회의 (온라인), 분기 1회 서울 대면\n- 자문료: 회당 20만 원\n\n■ 접수 마감: 2026년 12월 18일 18:00",
+  "effort_hours_per_week": 2
+}

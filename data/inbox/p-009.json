@@ -1,0 +1,28 @@
+{
+  "posting_id": "p-009",
+  "source": "mail",
+  "channel": "grants@global-opensource.example",
+  "received_at": "2026-12-12T06:15:00+09:00",
+  "title": "Open Source Maintainer Grant — Q1 2027",
+  "host": "Global Open Source Fund (virtual)",
+  "url": "https://example.org/os-grant-q1-2027",
+  "apply_by": "2026-12-22T18:00:00+09:00",
+  "announce_at": "2027-01-20",
+  "requirements": {
+    "min_years_experience": 0,
+    "employment": [
+      "재직자",
+      "프리랜서"
+    ],
+    "region": "US",
+    "work_authorization": "US",
+    "fields": [
+      "오픈소스",
+      "백엔드"
+    ],
+    "commitment": "월 20시간, 6개월",
+    "onsite": "없음"
+  },
+  "body": "Open Source Maintainer Grant — Q1 2027\n\nWe fund maintainers of widely used open source projects for one quarter.\n\n- Grant: USD 6,000 per quarter\n- Commitment: about 20 hours per month for 6 months\n- Eligibility: applicants must be legally authorized to work in the United States and be able to receive payments through a US-based fiscal sponsor.\n- Application deadline: December 22, 2026, 18:00 KST\n- Results: January 20, 2027\n\nApplicants outside the United States are not eligible for this round.",
+  "effort_hours_per_week": 5
+}

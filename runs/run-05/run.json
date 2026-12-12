@@ -1,0 +1,30 @@
+{
+  "run_id": "run-05",
+  "situation": "캘린더 등록 제안을 사용자가 거절",
+  "expect": "아무 것도 바뀌지 않음 — 캘린더 그대로, 거절 사유 기록",
+  "model": "default",
+  "started_at": "2026-12-12T14:44:27.218879+09:00",
+  "events": [
+    {
+      "posting_id": "p-005",
+      "title": "클라우드 비용 최적화 사례 공모 — 2027 상반기 사례집",
+      "gate": {
+        "verdict": "PASS",
+        "code": "pass",
+        "reason": "중복·마감·자격 하드 조건 통과 — Deep Agents 판단으로 넘김"
+      },
+      "decision": "ACT",
+      "outcome": "rejected",
+      "outcome_reason": "사용자가 승인을 거절해 아무 것도 바꾸지 않음",
+      "approved": false,
+      "calendar_events_added": 0,
+      "tool_calls": [
+        "read_posting",
+        "read_profile",
+        "read_ledger",
+        "read_calendar",
+        "propose_action"
+      ]
+    }
+  ]
+}

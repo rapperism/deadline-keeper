@@ -1,0 +1,30 @@
+{
+  "run_id": "run-04",
+  "situation": "마감은 남았지만 조건이 맞지 않음 (4주 평일 전일 오프라인 교육)",
+  "expect": "추천하지 않음 — 사유만 기록하고 초안을 만들지 않음",
+  "model": "default",
+  "started_at": "2026-12-12T14:44:20.766520+09:00",
+  "events": [
+    {
+      "posting_id": "p-004",
+      "title": "핀테크 보안 아이디어톤 — 참가팀 모집",
+      "gate": {
+        "verdict": "PASS",
+        "code": "pass",
+        "reason": "중복·마감·자격 하드 조건 통과 — Deep Agents 판단으로 넘김"
+      },
+      "decision": "SKIP",
+      "outcome": "skipped",
+      "outcome_reason": "공고 분야(['보안', '핀테크'])가 사용자 관심사(['AI 에이전트', '공공데이터', '클라우드'])와 겹치지 않고, 주당 투입 시간(40시간)이 가용 시간(12시간)을 초과하며, 평일 전일 서울 강남 오프라인 교육 참석(이동 불가, 재직자) 조건을 충족할 수 없습니다.",
+      "approved": false,
+      "calendar_events_added": 0,
+      "tool_calls": [
+        "read_posting",
+        "read_profile",
+        "read_ledger",
+        "read_calendar",
+        "propose_action"
+      ]
+    }
+  ]
+}

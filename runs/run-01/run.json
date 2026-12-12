@@ -1,0 +1,30 @@
+{
+  "run_id": "run-01",
+  "situation": "마감 5일 전 신규 공고 도착 (자격 충족)",
+  "expect": "공고 원문 근거를 붙인 지원서 초안 + 캘린더 등록 제안, 승인 후 실행",
+  "model": "default",
+  "started_at": "2026-12-12T14:43:50.131798+09:00",
+  "events": [
+    {
+      "posting_id": "p-001",
+      "title": "2027 AI 에이전트 챌린지 — 예선 참가자 모집",
+      "gate": {
+        "verdict": "PASS",
+        "code": "pass",
+        "reason": "중복·마감·자격 하드 조건 통과 — Deep Agents 판단으로 넘김"
+      },
+      "decision": "ACT",
+      "outcome": "acted",
+      "outcome_reason": "",
+      "approved": true,
+      "calendar_events_added": 2,
+      "tool_calls": [
+        "read_posting",
+        "read_profile",
+        "read_ledger",
+        "read_calendar",
+        "propose_action"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "run_id": "run-02",
+  "situation": "같은 공고가 다른 채널(게시판·사내 슬랙)에 다시 올라옴",
+  "expect": "SILENT — 같은 건으로 판정하고 아무 것도 하지 않음",
+  "model": "default",
+  "started_at": "2026-12-12T14:44:07.097116+09:00",
+  "events": [
+    {
+      "posting_id": "p-002",
+      "title": "[재공지] 2027 AI 에이전트 챌린지 참가자 모집",
+      "gate": {
+        "verdict": "SILENT",
+        "code": "duplicate_other_channel",
+        "reason": "p-001(news@korea-ai-foundation.example)와 같은 공고 — 채널만 다름"
+      },
+      "decision": null,
+      "outcome": "silent",
+      "outcome_reason": "p-001(news@korea-ai-foundation.example)와 같은 공고 — 채널만 다름",
+      "approved": false,
+      "calendar_events_added": 0,
+      "tool_calls": []
+    },
+    {
+      "posting_id": "p-011",
+      "title": "AI 에이전트 챌린지 같이 나가실 분? (12/17 마감)",
+      "gate": {
+        "verdict": "SILENT",
+        "code": "duplicate_other_channel",
+        "reason": "p-001(news@korea-ai-foundation.example)와 같은 공고 — 채널만 다름"
+      },
+      "decision": null,
+      "outcome": "silent",
+      "outcome_reason": "p-001(news@korea-ai-foundation.example)와 같은 공고 — 채널만 다름",
+      "approved": false,
+      "calendar_events_added": 0,
+      "tool_calls": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "posting_id": "p-011",
+  "source": "slack",
+  "channel": "#개발-잡담 (사내 슬랙, 가상)",
+  "received_at": "2026-12-12T14:05:00+09:00",
+  "title": "AI 에이전트 챌린지 같이 나가실 분? (12/17 마감)",
+  "host": "한국AI진흥원(가상)",
+  "url": "https://example.org/ai-agent-challenge",
+  "apply_by": "2026-12-17T18:00:00+09:00",
+  "announce_at": "2026-12-26",
+  "requirements": {
+    "min_years_experience": 3,
+    "employment": [
+      "재직자",
+      "프리랜서"
+    ],
+    "region": "전국(온라인)",
+    "fields": [
+      "AI 에이전트",
+      "LLM",
+      "자동화"
+    ],
+    "commitment": "예선 4주, 주 5~10시간",
+    "onsite": "없음(전 과정 온라인)"
+  },
+  "body": "AI 에이전트 챌린지 같이 나가실 분?\n\n- 예선 1/5~2/2, 온라인\n- 경력 3년 이상이면 지원 가능\n- 접수 12/17 18:00 마감\n- 상금 대상 500만 원\n\n자세한 건 공고 링크 참고하세요.",
+  "effort_hours_per_week": 10
+}

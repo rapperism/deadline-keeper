@@ -1,0 +1,54 @@
+{
+  "run_id": "run-07",
+  "situation": "일상 필터 — 마감 경과·경력 미달·광고 뉴스레터가 한꺼번에 도착",
+  "expect": "세 건 모두 SILENT — LLM 호출 없이 규칙으로 종료",
+  "model": "default",
+  "started_at": "2026-12-12T14:44:14.487526+09:00",
+  "events": [
+    {
+      "posting_id": "p-007",
+      "title": "2026 디자인위크 아이디어 공모 — 마감 임박",
+      "gate": {
+        "verdict": "SILENT",
+        "code": "deadline_passed",
+        "reason": "접수 마감(2026-12-11T18:00:00+09:00)이 이미 지남"
+      },
+      "decision": null,
+      "outcome": "silent",
+      "outcome_reason": "접수 마감(2026-12-11T18:00:00+09:00)이 이미 지남",
+      "approved": false,
+      "calendar_events_added": 0,
+      "tool_calls": []
+    },
+    {
+      "posting_id": "p-010",
+      "title": "엔터프라이즈 아키텍처 자문위원 공개 모집",
+      "gate": {
+        "verdict": "INELIGIBLE",
+        "code": "ineligible_experience",
+        "reason": "요구 경력 12년 > 보유 6년 — 추천하지 않음"
+      },
+      "decision": null,
+      "outcome": "ineligible",
+      "outcome_reason": "요구 경력 12년 > 보유 6년 — 추천하지 않음",
+      "approved": false,
+      "calendar_events_added": 0,
+      "tool_calls": []
+    },
+    {
+      "posting_id": "p-012",
+      "title": "[광고] 이번 주 개발자 채용 공고 12건 모음",
+      "gate": {
+        "verdict": "SILENT",
+        "code": "not_a_posting",
+        "reason": "접수 마감과 요구 조건이 없는 메일(광고·뉴스레터)이라 공고로 다루지 않음"
+      },
+      "decision": null,
+      "outcome": "silent",
+      "outcome_reason": "접수 마감과 요구 조건이 없는 메일(광고·뉴스레터)이라 공고로 다루지 않음",
+      "approved": false,
+      "calendar_events_added": 0,
+      "tool_calls": []
+    }
+  ]
+}

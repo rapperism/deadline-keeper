@@ -1,0 +1,14 @@
+{
+  "posting_id": "p-012",
+  "source": "mail",
+  "channel": "newsletter@growth-tools.example",
+  "received_at": "2026-12-12T07:05:00+09:00",
+  "title": "[광고] 이번 주 개발자 채용 공고 12건 모음",
+  "host": "그로스툴즈 뉴스레터(가상)",
+  "url": "https://example.org/newsletter/2026-12-12",
+  "apply_by": null,
+  "announce_at": null,
+  "requirements": {},
+  "body": "이번 주 개발자 채용 공고 12건을 모았습니다.\n\n1. 백엔드 개발자 (경력 3년 이상) — 가상테크\n2. 플랫폼 엔지니어 — 클라우드나인\n...\n\n※ 본 메일은 광고성 뉴스레터이며, 개별 공고 지원은 각 링크에서 진행해 주세요.\n※ 수신 거부는 메일 하단 링크를 이용해 주세요.",
+  "effort_hours_per_week": null
+}

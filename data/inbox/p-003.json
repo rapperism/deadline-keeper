@@ -1,0 +1,28 @@
+{
+  "posting_id": "p-003",
+  "source": "mail",
+  "channel": "notice@open-data-forum.example",
+  "received_at": "2026-11-14T10:20:00+09:00",
+  "title": "2026 공공데이터 활용 아이디어 공모전",
+  "host": "열린데이터포럼(가상)",
+  "url": "https://example.org/open-data-2026",
+  "apply_by": "2026-12-05T18:00:00+09:00",
+  "announce_at": "2026-12-19",
+  "requirements": {
+    "min_years_experience": 0,
+    "employment": [
+      "재직자",
+      "프리랜서",
+      "학생"
+    ],
+    "region": "전국(온라인)",
+    "fields": [
+      "공공데이터",
+      "서비스 기획"
+    ],
+    "commitment": "아이디어 제안서 3장",
+    "onsite": "없음"
+  },
+  "body": "2026 공공데이터 활용 아이디어 공모전\n\n- 주제: 공공데이터로 해결하는 생활 속 불편\n- 제출: 아이디어 제안서 3장 이내 (PDF)\n- 접수 마감: 2026년 12월 5일 18:00\n- 발표: 2026년 12월 19일\n- 시상: 대상 1팀 300만 원, 우수 2팀 각 100만 원 (총 3팀)",
+  "effort_hours_per_week": 2
+}

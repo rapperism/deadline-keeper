@@ -1,0 +1,18 @@
+name: 김하늘
+handle: '@haneul_dev'
+headline: 백엔드 개발자 · 사내 AI 도구를 만드는 테크리드 (가상 인물)
+interests:
+- AI 에이전트
+- 공공데이터
+- 클라우드
+eligibility:
+  years_experience: 6
+  employment: 재직자
+  region: 경기 남부
+  work_authorization: KR
+  can_travel: false
+availability_hours_per_week: 12
+preferences:
+  prefer_remote: true
+  max_draft_chars: 1200
+  tone: 간결하고 근거를 먼저 밝히는 말투
