@@ -3,7 +3,7 @@
   "situation": "이미 응모한 공고의 정정 공고 도착 (마감 연장)",
   "expect": "이전 초안을 갱신하고 무엇이 바뀌었는지 before/after 로 알림",
   "model": "default",
-  "started_at": "2026-12-12T14:44:07.317368+09:00",
+  "started_at": "2026-12-12T14:52:09.933654+09:00",
   "events": [
     {
       "posting_id": "p-013",

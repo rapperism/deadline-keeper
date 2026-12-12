@@ -17,6 +17,47 @@ def _norm_ws(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _loads_lenient(payload: str) -> dict[str, Any]:
+    """모델이 JSON 뒤에 설명을 붙이거나 코드펜스를 두는 경우를 받아준다.
+
+    앞에 붙은 코드펜스와 뒤에 붙은 잉여 텍스트를 짤라내고, 그래도 안 되면
+    중괄호 짝을 맞춰 첫 번째 객체만 파싱한다. 그래도 실패하면 원래 오류를 낸다.
+    """
+    text = payload.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-zA-Z]*\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+    start = text.find("{")
+    if start < 0:
+        raise json.JSONDecodeError("no object found", text, 0)
+    depth = 0
+    in_str = False
+    esc = False
+    for i in range(start, len(text)):
+        ch = text[i]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return json.loads(text[start : i + 1])
+    raise json.JSONDecodeError("unbalanced object", text, start)
+
+
 @dataclass
 class RunContext:
     """한 실행(run) 동안 에이전트가 볼 수 있는 자료 묶음."""
@@ -110,7 +151,7 @@ def make_tools(ctx: RunContext) -> list[Callable[..., str]]:
             payload: 위 스키마를 만족하는 JSON 문자열
         """
         try:
-            data = json.loads(payload)
+            data = _loads_lenient(payload)
         except json.JSONDecodeError as exc:
             msg = f"error: JSON 파싱 실패 ({exc}). 올바른 JSON 문자열로 다시 호출하세요."
             ctx.record("propose_action", {"raw": payload[:200]}, msg)

@@ -78,3 +78,26 @@ def test_broken_json_is_rejected():
     result = propose_tool(ctx)("{not json")
     assert result.startswith("error:")
     assert ctx.proposal is None
+
+
+def test_trailing_text_after_json_is_tolerated():
+    ctx = make_ctx()
+    good = {
+        "decision": "SKIP",
+        "reason": "관심 분야 불일치",
+        "evidence_quotes": [{"posting_id": "p-001", "quote": "■ 대회 개요"}],
+    }
+    messy = json.dumps(good, ensure_ascii=False) + "\n\n위와 같이 제안합니다."
+    assert "기록되었습니다" in propose_tool(ctx)(messy)
+    assert ctx.proposal["decision"] == "SKIP"
+
+
+def test_code_fenced_json_is_tolerated():
+    ctx = make_ctx()
+    good = {
+        "decision": "SKIP",
+        "reason": "관심 분야 불일치",
+        "evidence_quotes": [{"posting_id": "p-001", "quote": "■ 대회 개요"}],
+    }
+    fenced = "```json\n" + json.dumps(good, ensure_ascii=False) + "\n```"
+    assert "기록되었습니다" in propose_tool(ctx)(fenced)

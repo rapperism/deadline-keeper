@@ -124,9 +124,11 @@ def run_scenario(
                 run_dir=str(run_dir),
             )
 
-            def _log_interrupt(payload: dict | None, _pid: str = pid) -> None:
-                trace.write("approval_requested", _pid, payload=payload)
+            def _capture_interrupt(payload: dict | None, _pid: str = pid) -> None:
+                nonlocal interrupt_payload
+                interrupt_payload = payload
 
+            interrupt_payload: dict | None = None
             state = run_event(
                 ctx,
                 posting,
@@ -134,7 +136,7 @@ def run_scenario(
                 model=model,
                 offline=offline,
                 approval=scenario.get("approval"),
-                on_interrupt=_log_interrupt,
+                on_interrupt=_capture_interrupt,
             )
 
             gate = state.get("gate") or {}
@@ -168,6 +170,7 @@ def run_scenario(
 
             approval = state.get("approval")
             if approval:
+                trace.write("approval_requested", pid, payload=interrupt_payload)
                 trace.write("approval_decision", pid, **approval)
 
             execution = state.get("execution") or {}
