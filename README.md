@@ -35,7 +35,7 @@ python -m deadline_keeper.cli run --id run-01      # 실행 기록 1건 생성
 
 - **키 없이 재현**: `--offline` 을 붙이면 같은 파이프라인이 규칙 스텁으로 돌아갑니다(테스트·CI용).
   `python -m deadline_keeper.cli run --id run-01 --offline`
-- **테스트**: `python -m pytest -q` (19개)
+- **테스트**: `python -m pytest -q` (**30개** — 웹 승인 UI 9개 포함)
 - 모델 기본값: `google_genai:gemini-3.5-flash-lite` (`DEADLINE_KEEPER_MODEL` 로 변경)
 
 ## 3. 구조
@@ -121,3 +121,23 @@ run-06a/06b 는 **같은 공고(p-006)·같은 원장**으로 프로필 두 값�
 ## 9. 데이터
 
 `data/` 의 인물·기관·공고·원장·캘린더는 **전부 가상**입니다(가상 인물 '김하늘', 가상 기관 '한국AI진흥원(가상)' 등). 실제 개인정보·실제 API 키는 저장소에 없습니다.
+
+## 10. 웹 승인 UI (2026-12-13 추가)
+
+승인 카드를 터미널이 아니라 **브라우저**에서 읽고 결정합니다. 판단은 그래프가 하고, 웹은 보여주고 결정만 받습니다.
+
+```bash
+pip install -r requirements-web.txt
+PYTHONPATH=src uvicorn deadline_keeper.webapp:app --reload --port 8000
+# http://127.0.0.1:8000
+```
+
+- `/` — inbox 공고 목록 → `규칙 게이트 통과시키기`
+- `/s/{id}` — **승인 카드**: 초안 전문(문항별 답변 + 원문 근거 인용) · 달력 제안 목록 · 승인/거절
+- 승인·거절 뒤 같은 화면이 **결과**로 바뀝니다: 달력 변경 여부·추가된 일정·초안 저장 여부·아웃컴(`acted`/`rejected`)
+- 기본은 `--offline` 스텁(모델 키 불필요). 실제 모델로 돌리려면 `POST /run/p-001?offline=false` + `GOOGLE_API_KEY`.
+- 확인용: `GET /api/health` → `{ok, postings, sessions}`
+
+**설계 메모(왜 세션을 들고 있나)**: `run_event()` 는 호출마다 그래프를 새로 만들어 `MemorySaver` 째로 버립니다. 승인 `interrupt` 에서 멈춘 상태를 이어가려면 **같은 그래프 객체**로 `Command(resume=...)` 를 보내야 하므로 `webapp.ApprovalSession` 이 그래프·config 를 붙잡아 둡니다. 세션은 메모리에만 있고 프로세스가 끝나면 사라집니다(데모 범위).
+
+**규칙은 화면이 아니라 그래프에 있다**: 승인하지 않으면 달력이 바뀌지 않는다는 보장은 `execute` 노드에 있고, `tests/test_webapp.py` 가 승인·거절 두 경로에서 `calendar_changed` 를 각각 `True`/`False` 로 확인합니다.
