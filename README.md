@@ -141,3 +141,10 @@ PYTHONPATH=src uvicorn deadline_keeper.webapp:app --reload --port 8000
 **설계 메모(왜 세션을 들고 있나)**: `run_event()` 는 호출마다 그래프를 새로 만들어 `MemorySaver` 째로 버립니다. 승인 `interrupt` 에서 멈춘 상태를 이어가려면 **같은 그래프 객체**로 `Command(resume=...)` 를 보내야 하므로 `webapp.ApprovalSession` 이 그래프·config 를 붙잡아 둡니다. 세션은 메모리에만 있고 프로세스가 끝나면 사라집니다(데모 범위).
 
 **규칙은 화면이 아니라 그래프에 있다**: 승인하지 않으면 달력이 바뀌지 않는다는 보장은 `execute` 노드에 있고, `tests/test_webapp.py` 가 승인·거절 두 경로에서 `calendar_changed` 를 각각 `True`/`False` 로 확인합니다.
+
+## 11. 데모 영상 (2026-12-17 추가)
+
+- `docs/데모영상-마감지기.mp4` — **2분 11초 · 1920×1080 · h264+aac · 한국어 나레이션**. 제목 → `profile.yaml` → 규칙 게이트 → 승인 카드(원문 인용) → 승인 결과 → 중복 `SILENT` → 정정 before/after → 거절 → `trace.jsonl` 순서.
+- `docs/데모나레이션.txt` · `docs/데모영상-대본.md` — 나레이션 원문과 9장면 대본(화면·나레이션 매핑).
+- `docs/demo-frames/` — 웹 승인 UI를 `--offline` 스텁으로 띄워 실제로 캡처한 장면 15장.
+- 등장 데이터는 전부 가상이며, 실명·얼굴·실제 API 키는 포함하지 않습니다.
